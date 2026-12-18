@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DevOps aplicado ao TechStock</title>
+<style>
+  :root {
+    --bg: #0f1419;
+    --painel: #171e26;
+    --borda: #26313d;
+    --texto: #e6edf3;
+    --suave: #9aa7b4;
+    --destaque: #4fb3a9;
+    --aviso: #e0a458;
+    --erro: #e06c75;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-snap-type: y mandatory; scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--texto);
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    line-height: 1.55;
+  }
+  section {
+    min-height: 100vh;
+    scroll-snap-align: start;
+    padding: 64px 8vw 72px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-bottom: 1px solid var(--borda);
+  }
+  .num { color: var(--destaque); font-size: .85rem; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 8px; }
+  h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); line-height: 1.1; margin-bottom: 16px; }
+  h2 { font-size: clamp(1.6rem, 3.4vw, 2.4rem); margin-bottom: 20px; }
+  h3 { font-size: 1.1rem; margin-bottom: 6px; color: var(--destaque); }
+  p, li { font-size: clamp(1rem, 1.5vw, 1.15rem); max-width: 70ch; }
+  p + p { margin-top: 12px; }
+  ul { padding-left: 1.2em; }
+  li { margin: 6px 0; }
+  .sub { color: var(--suave); font-size: 1.2rem; }
+  .grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; margin-top: 8px; }
+  .card { background: var(--painel); border: 1px solid var(--borda); border-radius: 10px; padding: 18px; }
+  .card p, .card li { font-size: 1rem; }
+  .tag { display: inline-block; font-size: .8rem; padding: 2px 8px; border-radius: 99px; border: 1px solid var(--borda); color: var(--suave); margin-top: 10px; }
+  .tag.sim { border-color: var(--destaque); color: var(--destaque); }
+  .tag.talvez { border-color: var(--aviso); color: var(--aviso); }
+  .fonte { color: var(--suave); font-size: .85rem; margin-top: 18px; }
+  .fonte a, .fontes a { color: var(--destaque); }
+  pre {
+    background: var(--painel); border: 1px solid var(--borda); border-radius: 10px;
+    padding: 16px 18px; overflow-x: auto; font-size: .9rem; line-height: 1.5; margin-top: 8px;
+    font-family: Consolas, "Cascadia Code", monospace;
+  }
+  table { border-collapse: collapse; width: 100%; max-width: 900px; margin-top: 8px; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--borda); font-size: 1rem; vertical-align: top; }
+  th { color: var(--suave); font-weight: 600; }
+
+  /* pipeline */
+  .pipeline { display: flex; flex-wrap: wrap; align-items: stretch; gap: 0; margin-top: 12px; }
+  .etapa {
+    flex: 1 1 140px; background: var(--painel); border: 1px solid var(--borda); border-radius: 10px;
+    padding: 14px; position: relative; margin: 6px 22px 6px 0;
+  }
+  .etapa:not(:last-child)::after {
+    content: "→"; position: absolute; right: -20px; top: 50%; transform: translateY(-50%);
+    color: var(--destaque); font-size: 1.3rem;
+  }
+  .etapa b { display: block; color: var(--destaque); margin-bottom: 4px; }
+  .etapa small { color: var(--suave); display: block; font-size: .85rem; line-height: 1.4; }
+  .etapa.humano { border-color: var(--aviso); }
+  .etapa.humano b { color: var(--aviso); }
+  .falha { margin-top: 14px; color: var(--erro); font-size: 1rem; }
+  .legenda { color: var(--suave); font-size: .9rem; margin-top: 10px; }
+  .legenda span { color: var(--aviso); }
+
+  .fontes li { font-size: .95rem; }
+  .quem { color: var(--suave); font-size: .9rem; margin-top: 18px; }
+
+  nav {
+    position: fixed; right: 18px; bottom: 16px; color: var(--suave); font-size: .85rem;
+    background: var(--painel); border: 1px solid var(--borda); border-radius: 99px; padding: 6px 12px;
+  }
+  @media print {
+    html { scroll-snap-type: none; }
+    section { page-break-after: always; min-height: auto; }
+    nav { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- 1 -->
+<section id="s1">
+  <div class="num">SA · DevOps · Pesquisa aplicada</div>
+  <h1>DevOps aplicado ao TechStock</h1>
+  <p class="sub">Do commit até o aceite do cliente: como as práticas DevOps entram no fluxo de implantação que fizemos nas aulas.</p>
+  <p class="quem">Grupo: ____________________ · Turma: ________ · Data: ___/___/______</p>
+  <p class="quem">Use ↓ / ↑ ou role a página para trocar de slide.</p>
+</section>
+
+<!-- 2 -->
+<section id="s2">
+  <div class="num">01 · Conceito</div>
+  <h2>O que é DevOps</h2>
+  <p>DevOps junta <b>cultura, práticas e ferramentas</b> para que uma empresa consiga entregar software com mais rapidez e mais segurança.</p>
+  <p>A ideia central é derrubar a barreira entre quem <b>desenvolve</b> (Dev) e quem <b>opera</b> o sistema (Ops). Em vez de um time "jogar o código por cima do muro" pro outro, os dois cuidam juntos do ciclo todo: desenvolver, testar, implantar e acompanhar em produção.</p>
+  <p>Não é uma ferramenta nem um cargo. É um jeito de trabalhar em que o que é repetitivo e manual vira processo automático.</p>
+  <p class="fonte">Fonte: <a href="https://aws.amazon.com/pt/devops/what-is-devops/" target="_blank" rel="noopener">AWS – O que é DevOps?</a></p>
+</section>
+
+<!-- 3 -->
+<section id="s3">
+  <div class="num">02 · Benefícios</div>
+  <h2>Por que adotar</h2>
+  <div class="grade">
+    <div class="card"><h3>Velocidade</h3><p>Versões novas e correções chegam ao cliente mais rápido.</p></div>
+    <div class="card"><h3>Confiabilidade</h3><p>Testes automáticos em toda mudança diminuem a chance de quebrar produção.</p></div>
+    <div class="card"><h3>Escala</h3><p>Instalar em 10 ou em 1.000 máquinas segue o mesmo processo.</p></div>
+    <div class="card"><h3>Colaboração</h3><p>Dev e Ops dividem responsabilidade e informação.</p></div>
+    <div class="card"><h3>Segurança</h3><p>Regras e verificações viram parte do pipeline, não um passo esquecido no fim.</p></div>
+  </div>
+  <p style="margin-top:20px">Como medir: a pesquisa DORA (Google) usa métricas como <b>frequência de deploy</b>, <b>tempo entre o commit e a produção</b>, <b>taxa de falha das mudanças</b> e <b>tempo para recuperar</b> quando algo dá errado.</p>
+  <p class="fonte">Fontes: <a href="https://aws.amazon.com/pt/devops/what-is-devops/" target="_blank" rel="noopener">AWS</a> · <a href="https://dora.dev/guides/dora-metrics/" target="_blank" rel="noopener">DORA – métricas de entrega de software</a></p>
+</section>
+
+<!-- 4 -->
+<section id="s4">
+  <div class="num">03 · CI/CD</div>
+  <h2>Integração e entrega contínuas</h2>
+  <div class="grade">
+    <div class="card">
+      <h3>CI – Integração Contínua</h3>
+      <p>Todo mundo integra o código no ramo principal com frequência (pelo menos uma vez por dia). Cada integração dispara um <b>build automático com testes</b>, e o erro aparece minutos depois de entrar, não semanas.</p>
+    </div>
+    <div class="card">
+      <h3>CD – Entrega Contínua</h3>
+      <p>O que passou no CI vira um <b>pacote pronto pra instalar</b>. A ida pra produção depende de um botão de aprovação.</p>
+    </div>
+    <div class="card">
+      <h3>CD – Implantação Contínua</h3>
+      <p>Igual à entrega, mas <b>sem o botão</b>: passou nos testes, vai direto pra produção.</p>
+    </div>
+  </div>
+  <p style="margin-top:18px">No TechStock faz sentido <b>entrega</b> contínua, porque a instalação nos 10 PCs do cliente precisa de homologação e aceite antes.</p>
+  <p class="fonte">Fontes: <a href="https://martinfowler.com/articles/continuousIntegration.html" target="_blank" rel="noopener">Martin Fowler – Continuous Integration</a> · <a href="https://aws.amazon.com/pt/devops/what-is-devops/" target="_blank" rel="noopener">AWS</a></p>
+</section>
+
+<!-- 5 -->
+<section id="s5">
+  <div class="num">04 · Git</div>
+  <h2>Git: a base de tudo</h2>
+  <ul>
+    <li><b>Controle de versão distribuído:</b> cada um tem o histórico completo na máquina.</li>
+    <li><b>Rastreabilidade:</b> cada mudança tem autor, data e motivo (a mensagem do commit).</li>
+    <li><b>Branches e pull requests:</b> a mudança é revisada antes de entrar no ramo principal.</li>
+    <li><b>Tags de versão:</b> marcar <code>v1.0.0</code> mostra exatamente qual código gerou o instalador entregue.</li>
+    <li><b>Gatilho do pipeline:</b> um <i>push</i> ou uma <i>tag</i> é o que faz o Jenkins começar a trabalhar.</li>
+  </ul>
+  <p style="margin-top:14px">Rollback começa aqui: se a v1.1 deu problema, a tag v1.0 tem o código exato da versão que funcionava.</p>
+  <p class="fonte">Fonte: <a href="https://git-scm.com/book/pt-br/v2" target="_blank" rel="noopener">Pro Git (livro oficial, em português)</a></p>
+</section>
+
+<!-- 6 -->
+<section id="s6">
+  <div class="num">05 · Jenkins</div>
+  <h2>Jenkins: o servidor que roda o pipeline</h2>
+  <p>Ferramenta open source de automação. O pipeline fica escrito num arquivo <code>Jenkinsfile</code>, versionado no mesmo repositório do código. Esse é o "pipeline como código".</p>
+  <pre>pipeline {
+    agent any
+    stages {
+        stage('Build')     { steps { bat 'mvn -B clean package' } }
+        stage('Self-test') { steps { bat 'mvn -B test' } }
+        stage('Pacote') {
+            steps {
+                bat 'jpackage --type app-image --name TechStock --input target --main-jar TechStock.jar'
+                bat 'powershell Compress-Archive -Path TechStock -DestinationPath TechStock.zip'
+                bat 'certutil -hashfile TechStock.zip SHA256 > TechStock.sha256'
+            }
+        }
+        stage('Homologação') {
+            steps { input message: 'HML aprovada pelo cliente?' }   // aprovação humana
+        }
+    }
+}</pre>
+  <p class="legenda">Exemplo didático para o TechStock (Windows, por isso <code>bat</code>).</p>
+  <p class="fonte">Fonte: <a href="https://www.jenkins.io/doc/book/pipeline/jenkinsfile/" target="_blank" rel="noopener">Jenkins – Using a Jenkinsfile</a></p>
+</section>
+
+<!-- 7 -->
+<section id="s7">
+  <div class="num">06 · Docker e Kubernetes</div>
+  <h2>Containers e orquestração</h2>
+  <div class="grade">
+    <div class="card">
+      <h3>Docker</h3>
+      <p>Empacota a aplicação com tudo de que ela precisa numa <b>imagem</b>. A imagem roda como <b>container</b> isolado e se comporta igual em qualquer máquina com Docker.</p>
+      <span class="tag talvez">No TechStock: ambiente de build padronizado</span>
+    </div>
+    <div class="card">
+      <h3>Kubernetes</h3>
+      <p>Gerencia <b>muitos containers em vários servidores</b>: distribui a carga, reinicia o que cai, escala e faz atualização gradual com rollback.</p>
+      <span class="tag">No TechStock: não se aplica</span>
+    </div>
+  </div>
+  <p style="margin-top:18px"><b>Visão crítica:</b> o TechStock é um app <b>desktop</b> instalado em 10 PCs. Não há servidor pra orquestrar, então o Kubernetes seria exagero. O Docker ajuda do lado do <b>Jenkins</b>: o build roda dentro de um container com o JDK certo, e o "na minha máquina funciona" acaba.</p>
+  <p class="fonte">Fontes: <a href="https://docs.docker.com/get-started/docker-overview/" target="_blank" rel="noopener">Docker – Overview</a> · <a href="https://kubernetes.io/pt-br/docs/concepts/overview/" target="_blank" rel="noopener">Kubernetes – Visão geral</a></p>
+</section>
+
+<!-- 8 -->
+<section id="s8">
+  <div class="num">07 · IaC e Terraform</div>
+  <h2>Infraestrutura como Código</h2>
+  <p><b>IaC</b> é descrever servidores, redes e serviços em <b>arquivos de configuração</b>, em vez de clicar em painéis. O arquivo vai pro Git, passa por revisão e pode ser aplicado de novo quantas vezes precisar, sempre com o mesmo resultado.</p>
+  <p><b>Terraform</b> (HashiCorp) é a ferramenta de IaC mais conhecida. O fluxo é <b>escrever → planejar (ver o que vai mudar) → aplicar</b>. Funciona com nuvem e com infraestrutura local.</p>
+  <div class="card" style="margin-top:16px; max-width:760px">
+    <h3>No TechStock</h3>
+    <p>A estação de trabalho do cliente não é provisionada por Terraform. Ele entraria pra criar o <b>servidor do Jenkins</b> e o <b>ambiente de homologação</b> (por exemplo, máquinas virtuais com Windows iguais às do cliente). Assim a HML é sempre recriada do mesmo jeito.</p>
+    <span class="tag talvez">Uso opcional / evolução futura</span>
+  </div>
+  <p class="fonte">Fontes: <a href="https://developer.hashicorp.com/terraform/intro" target="_blank" rel="noopener">HashiCorp – What is Terraform?</a> · <a href="https://developer.hashicorp.com/terraform/tutorials/aws-get-started/infrastructure-as-code" target="_blank" rel="noopener">HashiCorp – What is IaC?</a></p>
+</section>
+
+<!-- 9 -->
+<section id="s9">
+  <div class="num">08 · Monitoramento</div>
+  <h2>Monitoramento e feedback</h2>
+  <p>Depois da implantação, o trabalho continua: é preciso saber se o sistema está funcionando <b>antes</b> do cliente ligar reclamando.</p>
+  <ul>
+    <li><b>Métricas:</b> números ao longo do tempo (uso de memória, tempo de resposta, erros). Ferramenta típica: <b>Prometheus</b>, com painéis no <b>Grafana</b>.</li>
+    <li><b>Logs:</b> o que aconteceu e quando. No TechStock, um arquivo de log com erros e a versão instalada.</li>
+    <li><b>Alertas:</b> avisar uma pessoa quando algo sai do normal.</li>
+    <li><b>Métricas do processo:</b> as métricas DORA mostram se o <i>pipeline</i> está saudável, não só o sistema.</li>
+  </ul>
+  <p style="margin-top:12px">Pra um app desktop simples, um log local + um relatório de versão por máquina já resolve. O Prometheus faz mais sentido quando existe servidor.</p>
+  <p class="fonte">Fontes: <a href="https://prometheus.io/docs/introduction/overview/" target="_blank" rel="noopener">Prometheus – Overview</a> · <a href="https://dora.dev/guides/dora-metrics/" target="_blank" rel="noopener">DORA</a></p>
+</section>
+
+<!-- 10 -->
+<section id="s10">
+  <div class="num">09 · Colaboração</div>
+  <h2>Colaboração: a parte "cultura"</h2>
+  <div class="grade">
+    <div class="card"><h3>Responsabilidade compartilhada</h3><p>Quem escreve o código também se importa com a instalação e o suporte.</p></div>
+    <div class="card"><h3>Tudo visível</h3><p>Status do pipeline, issues e histórico do Git abertos pro time todo.</p></div>
+    <div class="card"><h3>Revisão de código</h3><p>Pull request revisado por outra pessoa antes de entrar.</p></div>
+    <div class="card"><h3>Pós-incidente sem culpados</h3><p>Quando algo quebra, a pergunta é "o que no processo deixou passar?", não "de quem é a culpa?".</p></div>
+  </div>
+  <p class="fonte">Fonte: <a href="https://aws.amazon.com/pt/devops/what-is-devops/" target="_blank" rel="noopener">AWS – Filosofia cultural DevOps</a></p>
+</section>
+
+<!-- 11 -->
+<section id="s11">
+  <div class="num">10 · Pipeline TechStock</div>
+  <h2>Pipeline proposto</h2>
+  <div class="pipeline">
+    <div class="etapa"><b>1. Commit</b><small>Push no Git ou tag de versão (v1.0.0)</small></div>
+    <div class="etapa"><b>2. Build</b><small>Jenkins compila com Maven e gera o TechStock.jar</small></div>
+    <div class="etapa"><b>3. Self-test</b><small>Cadastro válido, vazio, negativo e persistência após reabrir</small></div>
+    <div class="etapa"><b>4. Pacote</b><small>jpackage → app-image + instalador Inno Setup + hash SHA-256</small></div>
+    <div class="etapa humano"><b>5. Homologação</b><small>Instala em PC igual ao do cliente (HML) e roda a matriz de testes</small></div>
+    <div class="etapa humano"><b>6. Aprovação</b><small>Cliente assina o aceite → libera para os 10 PCs (PROD)</small></div>
+  </div>
+  <p class="legenda">Etapas 1 a 4: automáticas (Jenkins). <span>Etapas 5 e 6: com decisão humana.</span></p>
+  <p class="falha">✗ Qualquer falha para o pipeline: nada segue pra frente e o time é avisado.<br>↺ Problema em PROD: reinstala o pacote da versão anterior (guardado com hash) e restaura o backup dos dados.</p>
+</section>
+
+<!-- 12 -->
+<section id="s12">
+  <div class="num">11 · Conceito × TechStock</div>
+  <h2>Onde cada conceito entra</h2>
+  <table>
+    <tr><th>Conceito</th><th>No fluxo do TechStock</th><th>Aplica?</th></tr>
+    <tr><td>Git</td><td>Código, Jenkinsfile, script .iss e tags de versão</td><td><span class="tag sim">Sim</span></td></tr>
+    <tr><td>CI</td><td>Build + self-test a cada push</td><td><span class="tag sim">Sim</span></td></tr>
+    <tr><td>Entrega contínua</td><td>Pacote sempre pronto, PROD só com aceite</td><td><span class="tag sim">Sim</span></td></tr>
+    <tr><td>Jenkins</td><td>Executa o pipeline</td><td><span class="tag sim">Sim</span></td></tr>
+    <tr><td>Docker</td><td>Agente de build com JDK fixo</td><td><span class="tag talvez">Opcional</span></td></tr>
+    <tr><td>Terraform / IaC</td><td>Criar Jenkins e máquinas de HML</td><td><span class="tag talvez">Futuro</span></td></tr>
+    <tr><td>Kubernetes</td><td>Sem servidor pra orquestrar</td><td><span class="tag">Não</span></td></tr>
+    <tr><td>Monitoramento</td><td>Log local + versão instalada por PC</td><td><span class="tag sim">Simples</span></td></tr>
+  </table>
+</section>
+
+<!-- 13 -->
+<section id="s13">
+  <div class="num">12 · Conclusão</div>
+  <h2>Conclusão</h2>
+  <ul>
+    <li>DevOps é <b>primeiro cultura</b>, depois ferramenta.</li>
+    <li>Pra um sistema desktop pequeno, o maior ganho vem de <b>Git + CI + pacote verificado por hash + homologação</b>.</li>
+    <li>Ferramenta boa é a que resolve o problema real: Kubernetes e Terraform são poderosos, mas não são obrigatórios.</li>
+    <li>Rollback planejado transforma um problema em produção num incômodo, não numa crise.</li>
+  </ul>
+</section>
+
+<!-- 14 -->
+<section id="s14">
+  <div class="num">Referências</div>
+  <h2>Fontes</h2>
+  <ul class="fontes">
+    <li>AWS. <a href="https://aws.amazon.com/pt/devops/what-is-devops/" target="_blank" rel="noopener">O que é DevOps?</a></li>
+    <li>DORA / Google Cloud. <a href="https://dora.dev/guides/dora-metrics/" target="_blank" rel="noopener">DORA's software delivery performance metrics</a></li>
+    <li>FOWLER, Martin. <a href="https://martinfowler.com/articles/continuousIntegration.html" target="_blank" rel="noopener">Continuous Integration</a> (2023)</li>
+    <li>CHACON, S.; STRAUB, B. <a href="https://git-scm.com/book/pt-br/v2" target="_blank" rel="noopener">Pro Git</a></li>
+    <li>Jenkins. <a href="https://www.jenkins.io/doc/book/pipeline/jenkinsfile/" target="_blank" rel="noopener">Using a Jenkinsfile</a></li>
+    <li>Docker. <a href="https://docs.docker.com/get-started/docker-overview/" target="_blank" rel="noopener">Docker overview</a></li>
+    <li>Kubernetes. <a href="https://kubernetes.io/pt-br/docs/concepts/overview/" target="_blank" rel="noopener">Visão geral</a></li>
+    <li>HashiCorp. <a href="https://developer.hashicorp.com/terraform/intro" target="_blank" rel="noopener">What is Terraform?</a></li>
+    <li>Prometheus. <a href="https://prometheus.io/docs/introduction/overview/" target="_blank" rel="noopener">Overview</a></li>
+    <li>Oracle. <a href="https://docs.oracle.com/en/java/javase/21/docs/specs/man/jpackage.html" target="_blank" rel="noopener">The jpackage Command</a></li>
+  </ul>
+  <p class="quem">Acesso às fontes: dezembro de 2026.</p>
+</section>
+
+<nav id="contador">1 / 14</nav>
+
+<script>
+  const secoes = [...document.querySelectorAll('section')];
+  const contador = document.getElementById('contador');
+  let atual = 0;
+
+  const obs = new IntersectionObserver(entradas => {
+    entradas.forEach(e => {
+      if (e.isIntersecting) {
+        atual = secoes.indexOf(e.target);
+        contador.textContent = (atual + 1) + ' / ' + secoes.length;
+      }
+    });
+  }, { threshold: 0.6 });
+  secoes.forEach(s => obs.observe(s));
+
+  document.addEventListener('keydown', e => {
+    if (['ArrowDown', 'PageDown', 'ArrowRight', ' '].includes(e.key)) {
+      e.preventDefault();
+      secoes[Math.min(atual + 1, secoes.length - 1)].scrollIntoView();
+    } else if (['ArrowUp', 'PageUp', 'ArrowLeft'].includes(e.key)) {
+      e.preventDefault();
+      secoes[Math.max(atual - 1, 0)].scrollIntoView();
+    }
+  });
+</script>
+</body>
+</html>
